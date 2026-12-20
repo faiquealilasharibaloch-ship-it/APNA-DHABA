@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ur-Latn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apna Dhaba – Desi khana, garam garam</title>
+<meta name="description" content="Apna Dhaba: karahi, nihari, tandoori aur chai. Menu, timings, location aur WhatsApp par order.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#14224a;      /* truck-art indigo */
+  --night-2:#1d2f64;
+  --marigold:#f4b223;
+  --chili:#c8321f;
+  --paper:#fffaf0;
+  --ink:#1b1410;
+  --line:#e7dcc3;
+  --display:"Rozha One",Georgia,serif;
+  --body:"Hind",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);font-size:17px;line-height:1.6;padding-bottom:84px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:3px}
+.wrap{width:min(100% - 2rem,960px);margin-inline:auto}
+
+/* Hero */
+header{background:var(--night);color:var(--paper);position:relative;overflow:hidden}
+header::after{content:"";display:block;height:14px;
+  background:repeating-linear-gradient(90deg,var(--marigold) 0 28px,var(--chili) 28px 56px,var(--paper) 56px 84px)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;font-weight:500}
+nav a{text-decoration:none;margin-left:1.1rem;font-size:.95rem}
+nav a:hover{color:var(--marigold)}
+.brand{font-family:var(--display);font-size:1.25rem;color:var(--marigold);margin:0;letter-spacing:.02em}
+.hero{padding:3rem 0 3.5rem}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(3.2rem,15vw,7rem);line-height:.95;color:var(--marigold)}
+.hero h1 span{display:block;color:var(--paper)}
+.hero p{max-width:32ch;margin-top:1.4rem;font-size:1.15rem;color:#dfe5f7}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:#25d366;color:#06330f;font-weight:600;
+  text-decoration:none;padding:.85rem 1.4rem;border-radius:999px;margin-top:1.6rem;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}
+
+/* Sections */
+section{padding:3rem 0}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,6vw,2.6rem);color:var(--night);margin-bottom:.4rem}
+.sub{color:#6b5d4d;margin-bottom:1.6rem}
+
+/* Aaj ki Special Deal */
+.deal{padding:2.2rem 0 0}
+.deal-box{background:var(--marigold);border:3px solid var(--night);border-radius:6px;padding:1.4rem 1.3rem;
+  display:grid;gap:.8rem;box-shadow:6px 6px 0 var(--chili)}
+.deal-box h2{color:var(--night);margin:0}
+.deal-box p{font-weight:500}
+.deal-price{font-family:var(--display);font-size:2.4rem;line-height:1;color:var(--chili)}
+.deal-box .btn{margin-top:.2rem;justify-self:start}
+@media(min-width:700px){.deal-box{grid-template-columns:1fr auto;align-items:center}.deal-box .btn{justify-self:end}}
+
+/* Menu */
+.cat{margin-top:2rem}
+.cat h3{font-family:var(--display);font-weight:400;font-size:1.4rem;color:var(--chili);
+  border-bottom:3px double var(--line);padding-bottom:.3rem;margin-bottom:.4rem}
+.item{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;align-items:center;padding:.85rem 0;border-bottom:1px dashed var(--line)}
+.item b{font-weight:600}
+.item small{grid-column:1;color:#6b5d4d;font-size:.9rem;line-height:1.35}
+.price{font-weight:600;color:var(--night);white-space:nowrap;grid-row:1;grid-column:2;text-align:right}
+.qty{grid-column:2;grid-row:2;display:flex;align-items:center;gap:.4rem;justify-self:end}
+.qty button{width:34px;height:34px;border-radius:50%;border:2px solid var(--night);background:#fff;color:var(--night);
+  font-size:1.2rem;line-height:1;cursor:pointer;font-family:inherit}
+.qty button:active{background:var(--marigold)}
+.qty output{min-width:1.4rem;text-align:center;font-weight:600}
+
+/* Info */
+.info{background:var(--night);color:var(--paper)}
+.info h2{color:var(--marigold)}
+.cols{display:grid;gap:2rem}
+@media(min-width:700px){.cols{grid-template-columns:1fr 1fr}}
+table{width:100%;border-collapse:collapse}
+td{padding:.55rem 0;border-bottom:1px solid rgba(255,255,255,.18)}
+td:last-child{text-align:right}
+.info address{font-style:normal;margin-bottom:1rem}
+.info .btn{background:var(--marigold);color:var(--ink);margin-top:.2rem}
+footer{text-align:center;padding:1.6rem 1rem;color:#6b5d4d;font-size:.9rem}
+
+/* Sticky order bar */
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--paper);border-top:3px solid var(--marigold);
+  padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  box-shadow:0 -4px 16px rgba(0,0,0,.12)}
+#bar p{font-size:.95rem;line-height:1.3}
+#bar strong{display:block;font-size:1.05rem}
+#bar .btn{margin:0;padding:.7rem 1.1rem;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <p class="brand">Apna Dhaba</p>
+      <div><a href="#menu">Menu</a><a href="#info">Timings</a><a href="#info">Location</a></div>
+    </nav>
+    <div class="hero">
+      <h1>Apna <span>Dhaba</span></h1>
+      <p>Charpai jaisa sukoon, angeethi jaisa swaad. Karahi, nihari aur garam tandoori roti.</p>
+      <a class="btn" id="heroWa" href="#">WhatsApp par order karein</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="deal" id="deal">
+    <div class="wrap">
+      <div class="deal-box">
+        <div>
+          <h2>Aaj ki Special Deal</h2>
+          <p>Chicken Biryani + Raita + Cold Drink</p>
+        </div>
+        <div>
+          <div class="deal-price">Rs. 499</div>
+          <a class="btn" id="dealWa" href="#">Deal order karein</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <h2>Hamara Menu</h2>
+      <p class="sub">Qeemat rupees mein. Dish ke saath + dabayein, phir WhatsApp par bhej dein.</p>
+      <div id="menuList"></div>
+    </div>
+  </section>
+
+  <section class="info" id="info">
+    <div class="wrap cols">
+      <div>
+        <h2>Timings</h2>
+        <table>
+          <tr><td>Peer – Jumeraat</td><td>12:00 dopahar – 1:00 raat</td></tr>
+          <tr><td>Jumma</td><td>2:00 dopahar – 2:00 raat</td></tr>
+          <tr><td>Hafta (Sunday)</td><td>12:00 dopahar – 1:00 raat</td></tr>
+          <tr><td>Chai</td><td>Poora din, jab tak khula hai</td></tr>
+        </table>
+      </div>
+      <div>
+        <h2>Location</h2>
+        <address>Apna Dhaba,<br>Main Bazaar, Karachi</address>
+        <a class="btn" id="mapLink" href="#" target="_blank" rel="noopener">Google Maps mein kholein</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="yr"></span> Apna Dhaba. Sab haqooq mehfooz hain.</footer>
+
+<div id="bar" hidden>
+  <p><strong id="barCount"></strong><span id="barTotal"></span></p>
+  <a class="btn" id="barWa" href="#">WhatsApp par bhejein</a>
+</div>
+
+<script>
+/* ====== Yahan apni details badlein ====== */
+const WHATSAPP = "920000000000";   // demo number; country code ke saath, bina + ya 0 ke
+const ADDRESS  = "Apna Dhaba, Main Bazaar, Karachi";
+
+const MENU = [
+  { cat:"Karahi & Salan", items:[
+    ["Chicken Karahi (aadhi)", "Tamatar, adrak, hari mirch", 1400],
+    ["Chicken Karahi (poori)", "4 logon ke liye", 2600],
+    ["Mutton Karahi (aadhi)", "Desi ghee mein", 2400],
+    ["Daal Fry", "Lehsan ka tarka", 450],
+    ["Chicken Handi", "Malaidar, halki mirch", 1500]
+  ]},
+  { cat:"Nihari & Paye", items:[
+    ["Beef Nihari", "Naan ke saath", 650],
+    ["Paye", "Subah ka khaas, raat tak", 600]
+  ]},
+  { cat:"Tandoor & BBQ", items:[
+    ["Chicken Tikka (2 pcs)", "Angeethi par pakka", 550],
+    ["Seekh Kabab (4 pcs)", "Chutney ke saath", 700],
+    ["Tandoori Roti", "", 40],
+    ["Garlic Naan", "", 120],
+    ["Paratha", "", 90]
+  ]},
+  { cat:"Meetha & Pani", items:[
+    ["Kheer", "Matti ke kulhad mein", 220],
+    ["Doodh Patti Chai", "", 120],
+    ["Lassi (meethi / namkeen)", "", 250],
+    ["Cold Drink", "", 100]
+  ]}
+];
+/* ======================================= */
+
+const qty = {};
+const fmt = n => "Rs. " + n.toLocaleString("en-PK");
+const list = document.getElementById("menuList");
+
+MENU.forEach((c, ci) => {
+  const d = document.createElement("div");
+  d.className = "cat";
+  d.innerHTML = `<h3>${c.cat}</h3>` + c.items.map((it, ii) => {
+    const id = ci + "-" + ii;
+    return `<div class="item">
+      <b>${it[0]}</b><span class="price">${fmt(it[2])}</span>
+      ${it[1] ? `<small>${it[1]}</small>` : "<small></small>"}
+      <div class="qty">
+        <button type="button" data-id="${id}" data-d="-1" aria-label="${it[0]} kam karein">−</button>
+        <output id="q${id}">0</output>
+        <button type="button" data-id="${id}" data-d="1" aria-label="${it[0]} barhayein">+</button>
+      </div></div>`;
+  }).join("");
+  list.appendChild(d);
+});
+
+const find = id => { const [c, i] = id.split("-"); return MENU[c].items[i]; };
+
+list.addEventListener("click", e => {
+  const b = e.target.closest("button[data-id]");
+  if (!b) return;
+  const id = b.dataset.id;
+  qty[id] = Math.max(0, (qty[id] || 0) + Number(b.dataset.d));
+  document.getElementById("q" + id).textContent = qty[id];
+  update();
+});
+
+function update() {
+  const ids = Object.keys(qty).filter(k => qty[k] > 0);
+  const bar = document.getElementById("bar");
+  if (!ids.length) { bar.hidden = true; return; }
+  let total = 0, count = 0, lines = [];
+  ids.forEach(id => {
+    const it = find(id);
+    total += it[2] * qty[id]; count += qty[id];
+    lines.push(`• ${qty[id]} x ${it[0]} = ${fmt(it[2] * qty[id])}`);
+  });
+  document.getElementById("barCount").textContent = count + (count === 1 ? " item" : " items");
+  document.getElementById("barTotal").textContent = "Total: " + fmt(total);
+  const msg = "Assalam o Alaikum! Apna Dhaba, mujhe order dena hai:\n" + lines.join("\n") +
+              "\n\nTotal: " + fmt(total) + "\nMera naam aur address: ";
+  document.getElementById("barWa").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+  bar.hidden = false;
+}
+
+document.getElementById("heroWa").href = "https://wa.me/" + WHATSAPP +
+  "?text=" + encodeURIComponent("Assalam o Alaikum! Apna Dhaba, mujhe order dena hai.");
+document.getElementById("dealWa").href = "https://wa.me/" + WHATSAPP +
+  "?text=" + encodeURIComponent("Assalam o Alaikum! Apna Dhaba, mujhe Aaj ki Special Deal chahiye: Chicken Biryani + Raita + Cold Drink = Rs. 499.\nMera naam aur address: ");
+document.getElementById("mapLink").href =
+  "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ADDRESS);
+document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
